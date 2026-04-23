@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Counter</title>
+  <style>
+    body {
+      font-family: Arial;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    #count {
+      font-size: 60px;
+      margin: 20px;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="count">0</div>
+  <button onclick="add()">+1</button>
+  <button onclick="reset()">Reset</button>
+
+  <script>
+    let count = localStorage.getItem("count") || 0;
+    document.getElementById("count").innerText = count;
+
+    function add() {
+      count++;
+      localStorage.setItem("count", count);
+      document.getElementById("count").innerText = count;
+    }
+
+    function reset() {
+      count = 0;
+      localStorage.setItem("count", count);
+      document.getElementById("count").innerText = count;
+    }
+  </script>
+
+</body>
+</html>
